@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasación - cochesmvj</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-car"></i> <span>cochesmvj</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="catalogo.html" class="nav-link">Catálogo</a>
+                <a href="ofertas.html" class="nav-link">Ofertas</a>
+                <a href="vender.html" class="nav-link">Vender</a>
+                <a href="tasacion.html" class="nav-link active">Tasación</a>
+                <a href="financiacion.html" class="nav-link">Financiación</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+            </div>
+            <button class="btn-publish" onclick="location.href='vender.html'">Publicar anuncio</button>
+        </div>
+    </nav>
+
+    <!-- Sección Tasación -->
+    <section class="valuation-section">
+        <div class="container">
+            <h2>Tasa tu coche gratis</h2>
+            <p>Obtén el valor de mercado de tu vehículo en segundos</p>
+
+            <form class="valuation-form" onsubmit="handleValuationForm(event)">
+                <h3>Datos del vehículo a tasar</h3>
+                <div class="form-group">
+                    <label>Marca</label>
+                    <select required>
+                        <option value="">Selecciona</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Seat">Seat</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                        <option value="Mercedes">Mercedes</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Ford">Ford</option>
+                        <option value="Renault">Renault</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" placeholder="Ej. Golf" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Año</label>
+                        <input type="number" placeholder="2018" min="1990" max="2026" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kilómetros</label>
+                        <input type="number" placeholder="80.000" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Combustible</label>
+                        <select required>
+                            <option value="">Selecciona</option>
+                            <option value="Gasolina">Gasolina</option>
+                            <option value="Diésel">Diésel</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="Eléctrico">Eléctrico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado general</label>
+                        <select required>
+                            <option value="">Selecciona</option>
+                            <option value="Excelente">Excelente</option>
+                            <option value="Bueno">Bueno</option>
+                            <option value="Aceptable">Aceptable</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Obtener valoración</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>cochesmvj</h4>
+                    <p>CIF: B-87654321</p>
+                    <p>Tel: +34 916 24 83 71</p>
+                    <p>Info@cochesmvj.es</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="catalogo.html">Catálogo</a></li>
+                        <li><a href="ofertas.html">Ofertas</a></li>
+                        <li><a href="vender.html">Vender mi coche</a></li>
+                        <li><a href="financiacion.html">Financiación</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ubicación</h4>
+                    <p>Calle Rosaleda, 14<br>28914 Leganés, Madrid</p>
+                    <p>Polígono Industrial El Lomo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horarios</h4>
+                    <p>Lun-Vie: 9:00-19:00<br>Sáb: 10:00-14:00<br>Dom: CERRADO</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 cochesmvj.es — Todos los derechos reservados</p>
+                <div class="footer-links">
+                    <a href="#">Aviso legal</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/tasacion.js"></script>
+</body>
+</html>

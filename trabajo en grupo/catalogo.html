@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - cochesmvj</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-car"></i> <span>COCHESMVJ</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <a href="catalogo.html" class="nav-link active">CATÁLOGO</a>
+                <a href="ofertas.html" class="nav-link">OFERTAS</a>
+                <a href="vender.html" class="nav-link">VENDER</a>
+                <a href="financiacion.html" class="nav-link">FINANCIACIÓN</a>
+                <a href="contacto.html" class="nav-link">CONTACTO</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="alert('Funcionalidad de login próximamente')">LOGIN</button>
+                <button class="btn-register" onclick="alert('Funcionalidad de registro próximamente')">REGISTRARSE</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Catálogo -->
+    <section class="catalog-section">
+        <div class="container">
+            <h2>Catálogo de vehículos</h2>
+            <p class="subtitle">Encuentra tu coche entre más de 320 vehículos disponibles</p>
+
+            <div class="filters-section">
+                <h3>Filtrar vehículos</h3>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Marca</label>
+                        <select id="filterMarca">
+                            <option value="">Todas</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Seat">Seat</option>
+                            <option value="Volkswagen">Volkswagen</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Mercedes">Mercedes</option>
+                            <option value="Renault">Renault</option>
+                            <option value="Tesla">Tesla</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Modelo</label>
+                        <select id="filterModelo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Combustible</label>
+                        <select id="filterCombustible">
+                            <option value="">Cualquiera</option>
+                            <option value="Gasolina">Gasolina</option>
+                            <option value="Diésel">Diésel</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="Eléctrico">Eléctrico</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cambio</label>
+                        <select id="filterCambio">
+                            <option value="">Cualquiera</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Auto">Automático</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Plazas</label>
+                        <select id="filterPlazas">
+                            <option value="">Cualquiera</option>
+                            <option value="5">5 plazas</option>
+                            <option value="7">7 plazas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Zona</label>
+                        <select id="filterZona">
+                            <option value="">Toda España</option>
+                            <option value="Madrid">Madrid</option>
+                            <option value="Barcelona">Barcelona</option>
+                            <option value="Valencia">Valencia</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Año (desde - hasta)</label>
+                        <div class="year-inputs">
+                            <input type="number" id="filterAnioMin" placeholder="2011" min="1990" max="2026">
+                            <input type="number" id="filterAnioMax" placeholder="2026" min="1990" max="2026">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Km (desde - hasta)</label>
+                        <div class="year-inputs">
+                            <input type="number" id="filterKmMin" placeholder="0" min="0">
+                            <input type="number" id="filterKmMax" placeholder="200.000" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-group full-width">
+                        <label>Color</label>
+                        <div class="color-options">
+                            <button class="color-btn" style="background-color: #00D4AA;" data-color="verde" title="Verde"></button>
+                            <button class="color-btn" style="background-color: #CCCCCC;" data-color="gris"></button>
+                            <button class="color-btn" style="background-color: #FF6B6B;" data-color="rojo"></button>
+                            <button class="color-btn" style="background-color: #FF9F1C;" data-color="naranja"></button>
+                            <button class="color-btn" style="background-color: #1E88E5;" data-color="azul"></button>
+                            <button class="color-btn" style="background-color: #000000;" data-color="negro"></button>
+                            <button class="color-btn" style="background-color: #FFFFFF; border: 1px solid #ccc;" data-color="blanco"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-group full-width">
+                        <label>Precio (€)</label>
+                        <div class="price-inputs">
+                            <input type="number" id="filterPrecioMin" placeholder="0" min="0" value="0">
+                            <input type="number" id="filterPrecioMax" placeholder="50000" min="0" value="50000">
+                        </div>
+                        <input type="range" class="price-slider" id="priceSliderMin" min="0" max="50000" value="0">
+                        <input type="range" class="price-slider" id="priceSliderMax" min="0" max="50000" value="50000">
+                        <div class="price-display" id="priceDisplay">0 € - 50.000 €</div>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="btn-apply" onclick="filtrarCatalogo()">Aplicar filtros</button>
+                    <button class="btn-reset" onclick="restablecerFiltros()">Restablecer</button>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <span>Mostrando <span id="resultsCount">10</span> vehículos</span>
+                <select class="sort-dropdown" onchange="ordenarCatalogo(this.value)">
+                    <option value="">Más recientes</option>
+                    <option value="price-asc">Precio: Menor a mayor</option>
+                    <option value="price-desc">Precio: Mayor a menor</option>
+                    <option value="km-asc">Kilómetros: Menor a mayor</option>
+                </select>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Se llenará con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>cochesmvj</h4>
+                    <p>CIF: B-87654321</p>
+                    <p>Tel: +34 916 24 83 71</p>
+                    <p>Info@cochesmvj.es</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="catalogo.html">Catálogo</a></li>
+                        <li><a href="ofertas.html">Ofertas</a></li>
+                        <li><a href="vender.html">Vender mi coche</a></li>
+                        <li><a href="financiacion.html">Financiación</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ubicación</h4>
+                    <p>Calle Rosaleda, 14<br>28914 Leganés, Madrid</p>
+                    <p>Polígono Industrial El Lomo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horarios</h4>
+                    <p>Lun-Vie: 9:00-19:00<br>Sáb: 10:00-14:00<br>Dom: CERRADO</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 cochesmvj.es — Todos los derechos reservados</p>
+                <div class="footer-links">
+                    <a href="#">Aviso legal</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+</html>

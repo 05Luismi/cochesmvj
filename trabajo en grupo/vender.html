@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vende tu Coche - cochesmvj</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-car"></i> <span>COCHESMVJ</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <a href="catalogo.html" class="nav-link">CATÁLOGO</a>
+                <a href="ofertas.html" class="nav-link">OFERTAS</a>
+                <a href="vender.html" class="nav-link active">VENDER</a>
+                <a href="financiacion.html" class="nav-link">FINANCIACIÓN</a>
+                <a href="contacto.html" class="nav-link">CONTACTO</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="alert('Funcionalidad de login próximamente')">LOGIN</button>
+                <button class="btn-register" onclick="alert('Funcionalidad de registro próximamente')">REGISTRARSE</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Vende tu Coche -->
+    <section class="sell-section">
+        <div class="container">
+            <h2>Vende tu coche</h2>
+            <p>Publica tu anuncio gratis y llega a miles de compradores</p>
+
+            <div class="sell-steps">
+                <div class="step" onclick="scrollToSection('step1')">
+                    <div class="step-number">1</div>
+                    <h4>Describe tu coche</h4>
+                    <p>Marca, modelo, año, km</p>
+                </div>
+                <div class="step" onclick="scrollToSection('step2')">
+                    <div class="step-number">2</div>
+                    <h4>Sube fotos</h4>
+                    <p>Hasta 20 imágenes</p>
+                </div>
+                <div class="step" onclick="scrollToSection('step3')">
+                    <div class="step-number">3</div>
+                    <h4>Fija el precio</h4>
+                    <p>Te ayudaremos a valorar</p>
+                </div>
+                <div class="step" onclick="scrollToSection('step4')">
+                    <div class="step-number">4</div>
+                    <h4>Recibe ofertas</h4>
+                    <p>Los compradores te llaman</p>
+                </div>
+            </div>
+
+            <!-- Paso 1: Describe tu coche -->
+            <div id="step1" class="sell-step-section">
+                <h3>Paso 1: Describe tu coche</h3>
+                <form class="sell-form" id="step1Form">
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <select id="marca" required>
+                            <option value="">Selecciona</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Seat">Seat</option>
+                            <option value="Volkswagen">Volkswagen</option>
+                            <option value="Mercedes">Mercedes</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Renault">Renault</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Modelo</label>
+                            <input type="text" id="modelo" placeholder="Ej. Golf, Serie 3..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Año</label>
+                            <input type="number" id="anio" placeholder="2019" min="1990" max="2026" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kilómetros</label>
+                            <input type="number" id="km" placeholder="75.000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Combustible</label>
+                            <select id="combustible" required>
+                                <option value="">Selecciona</option>
+                                <option value="Gasolina">Gasolina</option>
+                                <option value="Diésel">Diésel</option>
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Eléctrico">Eléctrico</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cambio</label>
+                            <select id="cambio" required>
+                                <option value="">Selecciona</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automático">Automático</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Plazas</label>
+                            <select id="plazas">
+                                <option value="">Selecciona</option>
+                                <option value="5">5 plazas</option>
+                                <option value="7">7 plazas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="nextStep(1)">Siguiente</button>
+                </form>
+            </div>
+
+            <!-- Paso 2: Sube fotos -->
+            <div id="step2" class="sell-step-section" style="display: none;">
+                <h3>Paso 2: Sube fotos</h3>
+                <div class="photo-upload-section">
+                    <div class="photo-upload-area" onclick="simulatePhotoUpload()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Haz clic para subir fotos</p>
+                        <span>Hasta 20 imágenes (simulación)</span>
+                    </div>
+                    <div id="photo-preview" class="photo-preview"></div>
+                </div>
+                <button type="button" class="btn-primary" onclick="nextStep(2)">Siguiente</button>
+                <button type="button" class="btn-secondary" onclick="prevStep(2)">Anterior</button>
+            </div>
+
+            <!-- Paso 3: Fija el precio -->
+            <div id="step3" class="sell-step-section" style="display: none;">
+                <h3>Paso 3: Fija el precio</h3>
+                <form class="sell-form" id="step3Form">
+                    <div class="form-group">
+                        <label>Precio (€)</label>
+                        <input type="number" id="precio" placeholder="15.000" min="0" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Descripción</label>
+                        <textarea id="descripcion" placeholder="Estado del vehículo, equipamiento, mantenimiento..." required></textarea>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="nextStep(3)">Siguiente</button>
+                    <button type="button" class="btn-secondary" onclick="prevStep(3)">Anterior</button>
+                </form>
+            </div>
+
+            <!-- Paso 4: Recibe ofertas -->
+            <div id="step4" class="sell-step-section" style="display: none;">
+                <h3>Paso 4: Publica tu anuncio</h3>
+                <p>Revisa los datos y publica tu anuncio gratis.</p>
+                <div id="summary"></div>
+                <button type="button" class="btn-primary" onclick="handleSellForm()">Publicar anuncio gratis</button>
+                <button type="button" class="btn-secondary" onclick="prevStep(4)">Anterior</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>cochesmvj</h4>
+                    <p>CIF: B-87654321</p>
+                    <p>Tel: +34 916 24 83 71</p>
+                    <p>Info@cochesmvj.es</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="catalogo.html">Catálogo</a></li>
+                        <li><a href="ofertas.html">Ofertas</a></li>
+                        <li><a href="vender.html">Vender mi coche</a></li>
+                        <li><a href="financiacion.html">Financiación</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ubicación</h4>
+                    <p>Calle Rosaleda, 14<br>28914 Leganés, Madrid</p>
+                    <p>Polígono Industrial El Lomo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horarios</h4>
+                    <p>Lun-Vie: 9:00-19:00<br>Sáb: 10:00-14:00<br>Dom: CERRADO</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 cochesmvj.es — Todos los derechos reservados</p>
+                <div class="footer-links">
+                    <a href="#">Aviso legal</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/vender.js"></script>
+</body>
+</html>
